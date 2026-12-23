@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CudaMgr — nvm for CUDA: switch versions in one command</title>
+<title>CudaMgr, nvm for CUDA: switch versions in one command</title>
 <meta name="description" content="CudaMgr installs CUDA 11.8 and 12.6 side by side and switches between them per shell or per project. SHA256-verified, no root, Windows + Linux.">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#0a0a0a">
@@ -16,7 +16,7 @@
      crawlers ignore relative image paths. Replace both with absolute production URLs. -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="CudaMgr">
-<meta property="og:title" content="CudaMgr — nvm for CUDA">
+<meta property="og:title" content="CudaMgr, nvm for CUDA">
 <meta property="og:description" content="Install CUDA 11.8 and 12.6 side by side, switch per shell or per project. NVIDIA's redistributables, SHA256-verified, no root. Windows + Linux.">
 <meta property="og:url" content="https://github.com/cudamgr/cudamgr">
 <meta property="og:image" content="assets/gallery/02-switch.png">
@@ -25,7 +25,7 @@
 <meta property="og:image:alt" content="A terminal running cudamgr use 11.8, then nvcc reporting CUDA 11.8.">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="CudaMgr — nvm for CUDA">
+<meta name="twitter:title" content="CudaMgr, nvm for CUDA">
 <meta name="twitter:description" content="Install CUDA 11.8 and 12.6 side by side, switch per shell or per project. SHA256-verified, no root. Windows + Linux.">
 <meta name="twitter:image" content="assets/gallery/02-switch.png">
 <meta name="twitter:image:alt" content="A terminal running cudamgr use 11.8, then nvcc reporting CUDA 11.8.">
@@ -210,8 +210,13 @@
     padding:5px 8px;font:600 9px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;
   }
   .demo-toggle:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
-  .demo-stage{position:relative;aspect-ratio:16/9;border:1px solid var(--line-strong);background:var(--dark);overflow:hidden}
-  .demo-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  /* The capture is 1180x470 and the terminal inside it ends at x=822, so the last 358
+     pixels are empty dark. The old stage was 16/9 with a centred `cover`, which cropped
+     15% off each side: every line lost its left edge and started mid word. The stage is
+     now 900x470 anchored left, which keeps the terminal whole and drops only the empty
+     right margin. */
+  .demo-stage{position:relative;aspect-ratio:900/470;border:1px solid var(--line-strong);background:var(--dark);overflow:hidden}
+  .demo-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:left center}
 
   .spec{
     display:flex;flex-wrap:wrap;align-items:center;margin:28px 0 0;padding:9px 14px;
@@ -376,6 +381,13 @@
     .problems{grid-template-columns:repeat(2,minmax(0,1fr))}
   }
   @media (max-width:720px){
+    /* A 1180px terminal squeezed into 340px is unreadable, and the same commands are in
+       the code block above it, so on a phone the figure is noise. The demo stays, with
+       the capture at a width a person can read, swiped sideways. */
+    .fcard figure,.shot{display:none}
+    .demo-stage{aspect-ratio:auto;overflow-x:auto;overscroll-behavior-x:contain}
+    .demo-stage img{position:static;display:block;width:680px;height:355px;max-width:none;
+      object-fit:cover;object-position:left center}
     .hero{padding-top:40px}
     .section{padding:48px 0}
     .ledger thead{display:none}
@@ -436,7 +448,7 @@
 
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="wordmark" href="#top" aria-label="CudaMgr — back to top">cuda<span>mgr</span></a>
+    <a class="wordmark" href="#top" aria-label="CudaMgr, back to top">cuda<span>mgr</span></a>
     <nav class="nav" aria-label="Primary">
       <a href="#problem">Problem</a>
       <a href="#features">Features</a>
@@ -470,7 +482,7 @@
         <span>Switch versions</span>
         <span>in one command.</span>
       </h1>
-      <p class="hero-lead">Install CUDA 11.8 and 12.6 side by side, then switch per shell or per project. NVIDIA's own redistributables, SHA256-verified, unpacked under <code>~/.cudamgr</code> — no root, nothing system-wide.</p>
+      <p class="hero-lead">Install CUDA 11.8 and 12.6 side by side, then switch per shell or per project. NVIDIA's own redistributables, SHA256-verified, unpacked under <code>~/.cudamgr</code>, no root, nothing system-wide.</p>
 
       <div class="cta-row">
         <a class="btn btn--fill" href="https://github.com/cudamgr/cudamgr/releases/latest">
@@ -479,7 +491,7 @@
         </a>
         <a class="btn btn--ghost" href="https://github.com/cudamgr/cudamgr">View on GitHub</a>
       </div>
-      <p class="meta"><span>0.6</span><span>Windows + Linux</span><span>No root</span></p>
+      <p class="meta"><span>0.46</span><span>Windows + Linux</span><span>No root</span></p>
 
       <div class="cmdbox" role="group" aria-label="Install CudaMgr">
         <div class="cmdrow">
@@ -545,7 +557,7 @@
         <article class="problem">
           <span class="num">04</span>
           <h3>The driver caps the CUDA you can run</h3>
-          <p>A newer toolkit will not run on an older driver — and you usually find out only after the download finishes.</p>
+          <p>A newer toolkit will not run on an older driver, and you usually find out only after the download finishes.</p>
         </article>
       </div>
 
@@ -596,7 +608,7 @@
           <div class="fcard-body">
             <div>
               <h3>A toolkit per project, like .nvmrc</h3>
-              <p><code>cudamgr pin 12.6</code> writes a one-line <code>.cuda-version</code> you commit next to <code>CMakeLists.txt</code>. Add the hook from <code>cudamgr init</code> to your shell profile once, and the nearest <code>.cuda-version</code> — walking up from the current directory — decides which toolkit a shell sees.</p>
+              <p><code>cudamgr pin 12.6</code> writes a one-line <code>.cuda-version</code> you commit next to <code>CMakeLists.txt</code>. Add the hook from <code>cudamgr init</code> to your shell profile once, and the nearest <code>.cuda-version</code>, walking up from the current directory, decides which toolkit a shell sees.</p>
             </div>
             <pre class="snippet" tabindex="0" role="region" aria-label="Terminal example: add the shell hook once, pin a version, and check which version is active"><code><span class="c"># once, in your shell profile</span>
 <span class="p">$</span> eval "$(cudamgr init)"
@@ -621,7 +633,7 @@
           <div class="fcard-body">
             <div>
               <h3>Know before you download</h3>
-              <p><code>cudamgr doctor</code> reads your GPU and driver, then reports the newest CUDA your driver actually supports — before you spend 3.3 GB finding out it will not run. The bundled driver table stops at CUDA 13.1, so newer drivers are reported as “13.1 or newer”. Missing prerequisites come with a suggested fix instead of a bare error.</p>
+              <p><code>cudamgr doctor</code> reads your GPU and driver, then reports the newest CUDA your driver actually supports, before you spend 3.3 GB finding out it will not run. The bundled driver table stops at CUDA 13.1, so newer drivers are reported as “13.1 or newer”. Missing prerequisites come with a suggested fix instead of a bare error.</p>
             </div>
             <div class="checks">
               <p class="check-cmd"><span class="p">$</span> cudamgr doctor</p>
@@ -666,7 +678,7 @@
             <div>
               <h3>CI can read it, not scrape it</h3>
               <p><code>cudamgr doctor --json</code> prints one JSON document on stdout and nothing else: progress, spinners and traces go to stderr. The envelope carries <code>schema_version</code>, <code>tool_version</code>, <code>command</code>, <code>ok</code> and <code>data</code>, so a pipeline reads the GPU and driver pair instead of scraping text.</p>
-              <p>The same envelope covers <code>doctor</code>, <code>list</code> and <code>current</code>. On failure the same keys come back with <code>.ok</code> set to <code>false</code>, <code>data</code> absent rather than null, and an <code>error</code> object carrying a kind and a message — a jq test on <code>.ok</code> is unambiguous. <code>--json</code> is a global flag, <code>CUDAMGR_JSON=1</code> turns it on for a whole CI job, and exit codes are unchanged.</p>
+              <p>The same envelope covers <code>doctor</code>, <code>list</code> and <code>current</code>. On failure the same keys come back with <code>.ok</code> set to <code>false</code>, <code>data</code> absent rather than null, and an <code>error</code> object carrying a kind and a message, a jq test on <code>.ok</code> is unambiguous. <code>--json</code> is a global flag, <code>CUDAMGR_JSON=1</code> turns it on for a whole CI job, and exit codes are unchanged.</p>
             </div>
             <pre class="snippet" tabindex="0" role="region" aria-label="Terminal example: gate CI on cudamgr doctor --json, then read installed versions from cudamgr list --json"><code><span class="c"># gate CI on the GPU/driver pair</span>
 <span class="p">$</span> cudamgr doctor --json | jq -e ".ok and .data.compatibility_status != \"Incompatible\""
@@ -679,8 +691,8 @@
           <div class="fcard-body">
             <div>
               <h3>A toolkit on a runner, without root</h3>
-              <p>An action installs the same way you do, then exports <code>CUDA_HOME</code>, <code>CUDA_PATH</code> and <code>LD_LIBRARY_PATH</code> and puts <code>nvcc</code> on <code>$GITHUB_PATH</code>. Its three outputs — <code>version</code>, <code>cuda-version</code>, <code>cuda-home</code> — are what the rest of the job reads, so nothing is discovered by guessing.</p>
-              <p>No action, or a different CI? <code>cudamgr env --shell github &gt;&gt; "$GITHUB_ENV"</code> writes the same variables in the format a runner reads. Hosted runners have no GPU, so this is for building — run the binary on a GPU runner. And <code>doctor</code> will already have told you the runner's default gcc is too new for the toolkit, before you spend the download.</p>
+              <p>An action installs the same way you do, then exports <code>CUDA_HOME</code>, <code>CUDA_PATH</code> and <code>LD_LIBRARY_PATH</code> and puts <code>nvcc</code> on <code>$GITHUB_PATH</code>. Its three outputs, <code>version</code>, <code>cuda-version</code>, <code>cuda-home</code>, are what the rest of the job reads, so nothing is discovered by guessing.</p>
+              <p>No action, or a different CI? <code>cudamgr env --shell github &gt;&gt; "$GITHUB_ENV"</code> writes the same variables in the format a runner reads. Hosted runners have no GPU, so this is for building, run the binary on a GPU runner. And <code>doctor</code> will already have told you the runner's default gcc is too new for the toolkit, before you spend the download.</p>
             </div>
             <pre class="snippet" tabindex="0" role="region" aria-label="GitHub Actions example: install a CUDA toolkit with the setup-cudamgr action, add a compiler CUDA accepts, then compile a kernel against it"><code><span class="c"># .github/workflows/build.yml</span>
 <span class="y">steps</span>:
@@ -728,7 +740,7 @@
             </tr>
             <tr>
               <td class="stage" data-label="Stage"><span class="n">04</span><b>No root</b></td>
-              <td class="what" data-label="What happens">Nothing is installed system-wide. Driver libraries are never installed — they belong to your system driver.</td>
+              <td class="what" data-label="What happens">Nothing is installed system-wide. Driver libraries are never installed, they belong to your system driver.</td>
               <td class="check" data-label="Guarantee">No sudo</td>
             </tr>
           </tbody>
@@ -778,14 +790,14 @@
   <section class="section" id="limits" aria-labelledby="limits-title">
     <div class="wrap">
       <p class="kicker"><span class="dot" aria-hidden="true"></span>Honest limits</p>
-      <h2 id="limits-title"><span class="line">What 0.6</span> <span class="line">does not do yet</span></h2>
+      <h2 id="limits-title"><span class="line">What 0.46</span> <span class="line">does not do yet</span></h2>
       <p class="section-sub">The edges of the current release, stated plainly.</p>
 
       <div class="limits">
         <div class="limit">
           <span class="num">01</span>
           <h3>ARM is verified under emulation</h3>
-          <p>aarch64 ships, and resolves NVIDIA's <code>linux-aarch64</code> (Jetson) or <code>linux-sbsa</code> (Grace/Hopper) builds per component. It was tested end to end under emulation, not on a Jetson or a Grace machine we own — so a real ARM bug would be a first, not a surprise.</p>
+          <p>aarch64 ships, and resolves NVIDIA's <code>linux-aarch64</code> (Jetson) or <code>linux-sbsa</code> (Grace/Hopper) builds per component. It was tested end to end under emulation, not on a Jetson or a Grace machine we own, so a real ARM bug would be a first, not a surprise.</p>
         </div>
         <div class="limit">
           <span class="num">02</span>
